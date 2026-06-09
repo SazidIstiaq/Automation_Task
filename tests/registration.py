@@ -5,9 +5,10 @@ import time
 
 user = create_user()
 
-driver = webdriver.Chrome()
 
+driver = webdriver.Chrome()
 driver.maximize_window()
+
 
 driver.get(
     "https://jobprtal.alarafafragrance.com/register"
@@ -15,6 +16,7 @@ driver.get(
 
 print("Generated User:")
 print(user)
+
 
 driver.find_element(
     By.NAME,
@@ -46,12 +48,29 @@ driver.find_element(
     "confirm_password"
 ).send_keys(user["password"])
 
+
 driver.find_element(
     By.XPATH,
     "//button[@type='submit']"
 ).click()
 
+
+time.sleep(3)
+
+
+with open(".env", "w") as env_file:
+    env_file.write(
+        "BASE_URL=https://jobprtal.alarafafragrance.com\n"
+    )
+    env_file.write(
+        f"LOGIN_EMAIL={user['email']}\n"
+    )
+    env_file.write(
+        f"LOGIN_PASSWORD={user['password']}\n"
+    )
+
 print("Registration Submitted")
+print("Credentials saved to .env")
 
 time.sleep(5)
 
